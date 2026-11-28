@@ -39,7 +39,7 @@ public class TarefaController {
 			return "/tarefa/cadastro";
 		}
 		service.salvar(tarefa);
-		attr.addFlashAttribute("sucess", "Tarefa salva com sucesso!");
+		attr.addFlashAttribute("success", "Tarefa salva com sucesso!");
 		return "redirect:/tarefas/lista";
 	}
 	
@@ -49,14 +49,14 @@ public class TarefaController {
 			return "/tarefa/cadastro";
 		}
 		service.editar(tarefa);
-		attr.addFlashAttribute("sucess", "Tarefa salva com sucesso!");
-		return "redirect:/tarefas/cadastro";
+		attr.addFlashAttribute("success", "Tarefa salva com sucesso!");
+		return "redirect:/tarefas/lista";
 	}
 
 	@GetMapping("/excluir/{id}")
 	public String excluir(@PathVariable("id") Long id, ModelMap model) {
 		service.excluir(id);
-		model.addAttribute("sucess", "Tarefa excluída.");
+		model.addAttribute("success", "Tarefa excluída.");
 		return lista(model);
 	}
 
